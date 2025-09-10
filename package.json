@@ -15,14 +15,17 @@
     "@types/uuid": "^10.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "gsap": "^3.13.0",
     "lucide-react": "^0.541.0",
     "ml-distance": "^4.0.1",
     "next": "15.5.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "styled-components": "^6.1.19",
     "tailwind-merge": "^3.3.1",
     "uuid": "^11.1.0",
-    "weaviate-ts-client": "^2.2.0"
+    "weaviate-ts-client": "^2.2.0",
+    "ws": "^8.18.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

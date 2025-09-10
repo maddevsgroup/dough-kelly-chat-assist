@@ -1,0 +1,93 @@
+{
+  "type": "project_work_example",
+  "title": "JUST After Fall – India Edition",
+  "author": "@anant.madddevs",
+  "studio": "maddevs – creative experience design & development",
+  "url": "https://maddevs.in",
+  "description": "An immersive experience design piece for maddevs, capturing the 'after-fall' ambience with motion, texture, and editorial storytelling.",
+  "narrative": "Just beyond the fold the air softens and the world hushes. After fall silence spreads like breath on glass. Drag melts into a low tide and rhythm slips between breaths. Cream and charcoal settle like dusk, a thin seam of ember gold along the edges, and somewhere a deep blue begins to listen. Type brushes past like a fingertip on glass, leaving faint murmurs; images drift, realign, and hold. You move rather than scroll, guided and unhurried, through rooms where motion pauses to let the light arrive. Subtle chaos arranges itself grain by grain until quiet gathers in your hands. And then as day leans into night or night back into day you cross a threshold without noticing and carry a small reserve of stillness with you.",
+  "experience": {
+    "feel": "After-fall ambience; drag-and-release rhythm; soft inertia guided by Lenis; GSAP easing that lands, breathes, then moves.",
+    "motion_grammar": "Pinned sections, teased horizontal drifts, fold-like text reveals, shader-kissed sliders.",
+    "texture": "Creams and charcoals, subtle noise, serif italics brushing sans weight—minimal, deliberate."
+  },
+  "design_language": {
+    "palette": ["#E9E3DF", "#948979", "#B6B09F", "#0B192C", "#222"],
+    "type": "Heavy lowercase blocks, italic flourishes, mono accents; scale as drama, spacing as breath",
+    "rhythm": "Tease, hold, glide—micro-pauses that feel human",
+    "summary": "A post-fall reverie with drag-and-rhythm altercations—softly assertive, quietly magnetic.",
+    "layouts": {
+      "blogs": "Favor depth and pacing",
+      "news": "Favor signal and immediacy",
+      "products_works": "Slider-showcase carousels in THREE—center-weighted titles, shader-lit motion"
+    }
+  },
+  "page_design_themes": {
+    "home": [
+      "Browser-frame hero with THREE image plane; oversized typography",
+      "Folded marquee with GSAP-teased slider",
+      "Horizontal procession into imagination/empathy/curiosity bridged to SHANGRI-LA and AI banner"
+    ],
+    "services": [
+      "R3F vertical scroll gallery with isolated scroll",
+      "Typographic beacons: DESIGN / DEVELOPMENT / PRODUCTS / SHANGRI-LA / ONBOARD",
+      "Tone: studio-floor minimalism"
+    ],
+    "about": [
+      "THREE point-cloud world emerges from pixels",
+      "Horizontal snap storytelling with typographic duet",
+      "Contact slab with crisp iconography"
+    ],
+    "products": [
+      "THREE carousel slider with RGB shift shader",
+      "Elastic inertia, titles visible only at center",
+      "Tone: 'coming soon' as refined promise"
+    ],
+    "works": [
+      "Cinematic slider grammar, tuned for portfolio cadence",
+      "Tone: showcase without noise"
+    ],
+    "blogs_news": [
+      "Editorial grid with pinned sidebar and tags",
+      "Typewriter details, accessible SR cues, performant fallbacks",
+      "Distinct blog/news objectives"
+    ]
+  },
+  "practices_followed": {
+    "interaction_design": "GSAP timelines with ScrollTrigger, Lenis harmonized scroll, scroll isolation on R3F canvases",
+    "performance": "Image optimization (WebP/AVIF), preloads, splitChunks, HTTP compression, CDN headers, dynamic imports, Web Vitals tracking",
+    "seo": "Per-page JSON-LD, canonical/OpenGraph metadata, SR cues, sitemap revalidate 300s",
+    "security": "Strict headers, Next Image CSP, JWT infra, sanitized flows",
+    "content_integrity": "Pinned/tagged taxonomy, graceful fallbacks, resilient fetches, tuned revalidation",
+    "operational_craft": "Scroll conflict prevention, renderer cleanup, GSAP context scoping"
+  },
+  "technologies": {
+    "framework": "Next.js (App Router), React 19, TypeScript",
+    "animation": "GSAP + ScrollTrigger, TextPlugin",
+    "rendering": "THREE.js, React Three Fiber",
+    "scroll": "Lenis Smooth Scroll",
+    "ui_styles": "Tailwind, styled-components, Swiper",
+    "performance_tools": "Next Image, splitChunks, Brotli/Gzip, Web Vitals, sharp, imagemin",
+    "seo_analytics": "JSON-LD, OpenGraph/Twitter, Google Analytics",
+    "security": "Security headers, CSP, JWT, sanitize-html",
+    "backend": "Express, Mongoose, JWT for admin/content APIs"
+  },
+  "security_best_practices": {
+    "headers": ["X-Frame-Options: DENY", "X-Content-Type-Options: nosniff", "X-XSS-Protection: 1; mode=block"],
+    "csp": "Next image CSP tightening asset contexts",
+    "auth": "JWT-based admin routes; sanitized HTML",
+    "operational": "API cache control, immutable static assets, cautious external fetches"
+  },
+  "seo_details": {
+    "structured_data": "Rich JSON-LD across pages",
+    "meta_hygiene": "Canonical, robots, social cards, viewport tuning",
+    "sitemap": "Revalidation every 300s for fresh discovery"
+  },
+  "performance_coding": {
+    "loading_strategy": "Preload hero assets/fonts; dynamic imports; scroll-safe R3F",
+    "bundles": "Dedicated chunks for gsap, three, R3F",
+    "assets": "WebP/AVIF, responsive sizes, skeletons, blur handling",
+    "runtime": "Debounced listeners, renderer disposal, GSAP context cleanup, telemetry"
+  },
+  "summary": "Mapped stack and patterns (Next.js, GSAP, THREE/R3F, Lenis); security, SEO, performance; page-wise design themes; 'after-fall' tone; sitemap 300s revalidate."
+}

@@ -44,7 +44,7 @@ export class RAGService {
   async ingestJsonData(jsonData: any, source: string): Promise<void> {
     try {
       console.log(`Processing data from source: ${source}`);
-      
+
       // Process JSON into text chunks
       const chunks = TextProcessor.processJsonToChunks(
         jsonData,
@@ -61,7 +61,7 @@ export class RAGService {
 
       // Add chunks to vector store
       await this.vectorStore.addDocuments(chunks);
-      
+
       console.log(`Successfully ingested ${chunks.length} chunks into vector store`);
     } catch (error) {
       console.error('Error ingesting JSON data:', error);
@@ -74,9 +74,17 @@ export class RAGService {
    */
   async query(question: string): Promise<RAGResponse> {
     try {
-      // Retrieve relevant documents
+      // Route query to the right subset by intent keywords
+      const lowerQ = question.toLowerCase();
+      const sourceHints: string[] = [];
+      if (/\b(nav(igation)?|menu|sitemap|page|where|find|go to)\b/.test(lowerQ)) sourceHints.push('sitemap.json');
+      if (/\b(service|offer|pricing|capabilit|what do you do)\b/.test(lowerQ)) sourceHints.push('services.json');
+      if (/\bwork|case study|portfolio|project\b/.test(lowerQ)) sourceHints.push('works-one.json');
+      if (sourceHints.length === 0) sourceHints.push('website.json');
+
+      // Retrieve relevant documents (boost hinted sources)
       const searchResults = await this.vectorStore.search(
-        question,
+        `${question} \n[prefer-sources:${sourceHints.join(',')}]`,
         this.config.maxRetrievedChunks,
         this.config.similarityThreshold
       );
@@ -91,7 +99,7 @@ export class RAGService {
 
       // Prepare context from retrieved documents
       const context = this.buildContext(searchResults);
-      
+
       // Generate answer using Gemini with retrieved context
       const answer = await this.generateAnswer(question, context);
 

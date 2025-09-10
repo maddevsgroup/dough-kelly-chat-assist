@@ -34,7 +34,7 @@ export function RagManager() {
   const ingestSampleData = async () => {
     setLoading(true);
     setMessage('');
-    
+
     try {
       const response = await fetch('/api/ingest', {
         method: 'POST',
@@ -48,15 +48,15 @@ export function RagManager() {
       });
 
       const data = await response.json();
-      
+
       if (response.ok) {
-        setMessage(`✅ Successfully ingested data! Added ${data.stats.totalDocuments} document chunks.`);
+        setMessage(`Successfully ingested data! Added ${data.stats.totalDocuments} document chunks.`);
         await fetchRagStatus();
       } else {
-        setMessage(`❌ Error: ${data.error}`);
+        setMessage(`Error: ${data.error}`);
       }
     } catch (error) {
-      setMessage(`❌ Error ingesting data: ${error}`);
+      setMessage(`Error ingesting data: ${error}`);
     } finally {
       setLoading(false);
     }
@@ -65,22 +65,22 @@ export function RagManager() {
   const clearRagData = async () => {
     setLoading(true);
     setMessage('');
-    
+
     try {
       const response = await fetch('/api/ingest', {
         method: 'DELETE',
       });
 
       const data = await response.json();
-      
+
       if (response.ok) {
-        setMessage('✅ All RAG data cleared successfully');
+        setMessage('All RAG data cleared successfully');
         await fetchRagStatus();
       } else {
-        setMessage(`❌ Error: ${data.error}`);
+        setMessage(`Error: ${data.error}`);
       }
     } catch (error) {
-      setMessage(`❌ Error clearing data: ${error}`);
+      setMessage(`Error clearing data: ${error}`);
     } finally {
       setLoading(false);
     }
@@ -107,7 +107,7 @@ export function RagManager() {
                 <span className="font-medium">Documents:</span> {ragStatus.stats.totalDocuments}
               </div>
               <div>
-                <span className="font-medium">Has Data:</span> {ragStatus.hasData ? '✅ Yes' : '❌ No'}
+                <span className="font-medium">Has Data:</span> {ragStatus.hasData ? 'Yes' : 'No'}
               </div>
               <div className="col-span-2">
                 <span className="font-medium">Sources:</span> {ragStatus.sources.length > 0 ? ragStatus.sources.join(', ') : 'None'}
@@ -117,15 +117,15 @@ export function RagManager() {
         )}
 
         <div className="flex gap-2">
-          <Button 
-            onClick={ingestSampleData} 
+          <Button
+            onClick={ingestSampleData}
             disabled={loading}
             className="flex-1"
           >
             {loading ? 'Processing...' : 'Ingest Sample Data'}
           </Button>
-          <Button 
-            onClick={clearRagData} 
+          <Button
+            onClick={clearRagData}
             disabled={loading}
             variant="outline"
             className="flex-1"
@@ -134,8 +134,8 @@ export function RagManager() {
           </Button>
         </div>
 
-        <Button 
-          onClick={fetchRagStatus} 
+        <Button
+          onClick={fetchRagStatus}
           variant="secondary"
           className="w-full"
         >

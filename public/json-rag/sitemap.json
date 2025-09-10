@@ -1,0 +1,51 @@
+{
+    "type": "site_navigation",
+    "site": "maddevs.in",
+    "navigation": [
+        {
+            "name": "Home",
+            "url": "https://www.maddevs.in",
+            "description": "The main landing page of maddevs. It introduces the studio’s philosophy, creative direction, and offerings in web design and development."
+        },
+        {
+            "name": "Onboard",
+            "url": "https://www.maddevs.in/onboard",
+            "description": "Onboarding page for new projects. Visitors can book meetings, request consultations, create a project scope, or contact maddevs for collaboration. This is the starting point for project engagement and scheduling."
+        },
+        {
+            "name": "referral-card",
+            "url": "https://www.maddevs.in/envitecard/maddevs",
+            "description": "maddevs referral, envite card for sharing and getting a view of the organisation"
+        },
+        {
+            "name": "Works",
+            "url": "https://www.maddevs.in/works",
+            "description": "Portfolio of completed works and case studies. Contains detailed examples of websites, applications, and systems designed and developed by maddevs."
+        },
+        {
+            "name": "Products",
+            "url": "https://www.maddevs.in/products",
+            "description": "Showcase of modular products and project frameworks developed by maddevs. Includes tools such as authentication systems, payment modules, e-commerce frameworks, and other packaged solutions."
+        },
+        {
+            "name": "About",
+            "url": "https://www.maddevs.in/about",
+            "description": "About page providing information on maddevs as a creative tech studio. Covers company values, global reach, and the team’s design and development ethos."
+        },
+        {
+            "name": "Blogs",
+            "url": "https://www.maddevs.in/pam/blogs",
+            "description": "Blog section with thoughtful articles on web design, creative development, user experience, and digital systems. A resource for insights, knowledge sharing, and perspective."
+        },
+        {
+            "name": "News",
+            "url": "https://www.maddevs.in/pam/news",
+            "description": "News section containing announcements, collaborations, launch updates, and stories behind maddevs’ projects and processes."
+        },
+        {
+            "name": "Services",
+            "url": "https://www.maddevs.in/services",
+            "description": "Overview of services offered by maddevs. Includes experience design, interface build development, hosting and delivery, AI/LLM integrations, and the Shangri-la maintenance club."
+        }
+    ]
+}
