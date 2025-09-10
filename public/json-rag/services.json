@@ -1,0 +1,75 @@
+{
+  "type": "services_intro",
+  "title": "maddevs – creative web design & development",
+  "url": "https://www.maddevs.in",
+  "description": "We design and develop creative web experiences and systems that fulfill both creative and functional objectives. Our builds are precise, modular, scalable, and secure—crafted for intensity, longevity, impact, and yield. Every web expression is a reflection of your idea’s creative essence, turning each element into your signature in the cloud.",
+  "philosophy": [
+    "Harness functions and creative expression into complete experience design.",
+    "Use precise, modular, scalable, and secure technologies and practices.",
+    "Design for intensity, longevity, impact, and yield.",
+    "Every detail—movement, color, frame, feature—creates distinction and signature."
+  ],
+  "services": [
+    {
+      "name": "Experience Design",
+      "summary": "Understanding your story, idea, and audience to shape theme, feel, and flow into complete experiences.",
+      "areas": [
+        "User Experience (UX)",
+        "User Flows",
+        "User Interfaces (UI)",
+        "Creative Expression",
+        "Functional System Design"
+      ]
+    },
+    {
+      "name": "Interface Build Development",
+      "summary": "From complete websites, web apps, or mobile/desktop apps to custom modules—precision and whole builds.",
+      "areas": [
+        "Web Pages",
+        "Web Applications",
+        "Mobile/Desktop Applications",
+        "Module Development & Integrations"
+      ],
+      "modules": [
+        "RBAC CRUD Dashboards",
+        "Blog Modules",
+        "E-Commerce Module",
+        "Service Subscription Module",
+        "AI Chat Assistant Module",
+        "Payment Module",
+        "Newsletter Module",
+        "AI / LLM Integrations & Development (RAG + Prompt Engineered)",
+        "Other tailored modules"
+      ]
+    },
+    {
+      "name": "Hosting & Delivery",
+      "summary": "Ensuring smooth, secure, and efficient life to your experience.",
+      "areas": [
+        "NFT-Based Creative Handoff & Ownership",
+        "SEO & SEA Optimization (development-inclusive)",
+        "Version Control Setup & Management",
+        "App Signature, Distribution & Publishing",
+        "SSL, Cloudflare & Security Integrations",
+        "Domain & Email Domain Consultancy",
+        "Cloud Hosting, DNS & Other Configurations"
+      ]
+    },
+    {
+      "name": "Shangri-la (Club)",
+      "summary": "Exclusive maintenance & sustainability club for peak performance, security, and scalability.",
+      "areas": [
+        "Regular Health Checks",
+        "On Request Updates & Upgrades",
+        "SEO Refactoring",
+        "Security Checks",
+        "Scalable Optimisation"
+      ]
+    }
+  ],
+  "notes": [
+    "Intro text variants include software-focused and non-software focused descriptions.",
+    "Emphasis on experience design as both creative and functional.",
+    "Includes load balancing and operational practices implicitly."
+  ]
+}

@@ -18,7 +18,7 @@ export class TextProcessor {
    */
   static extractTextFromJson(obj: any, path: string = ''): string[] {
     const texts: string[] = [];
-    
+
     if (typeof obj === 'string') {
       if (obj.trim().length > 10) { // Only include meaningful text
         texts.push(obj.trim());
@@ -36,7 +36,7 @@ export class TextProcessor {
         texts.push(...this.extractTextFromJson(value, keyPath));
       });
     }
-    
+
     return texts;
   }
 
@@ -54,7 +54,7 @@ export class TextProcessor {
    * Split text into chunks with overlap
    */
   static chunkText(
-    text: string, 
+    text: string,
     chunkSize: number = this.DEFAULT_CHUNK_SIZE,
     overlap: number = this.DEFAULT_OVERLAP
   ): string[] {
@@ -67,12 +67,12 @@ export class TextProcessor {
 
     while (start < text.length) {
       let end = start + chunkSize;
-      
+
       // If we're not at the end, try to break at a sentence or word boundary
       if (end < text.length) {
         const sentenceEnd = text.lastIndexOf('.', end);
         const wordEnd = text.lastIndexOf(' ', end);
-        
+
         if (sentenceEnd > start + chunkSize * 0.5) {
           end = sentenceEnd + 1;
         } else if (wordEnd > start + chunkSize * 0.5) {
@@ -97,14 +97,14 @@ export class TextProcessor {
     overlap?: number
   ): TextChunk[] {
     const chunks: TextChunk[] = [];
-    
+
     if (Array.isArray(jsonData)) {
       // Process array of objects
       jsonData.forEach((item, index) => {
         const itemChunks = this.processItemToChunks(
-          item, 
-          `${source}[${index}]`, 
-          chunkSize, 
+          item,
+          `${source}[${index}]`,
+          chunkSize,
           overlap
         );
         chunks.push(...itemChunks);
@@ -112,9 +112,9 @@ export class TextProcessor {
     } else if (typeof jsonData === 'object') {
       // Process single object
       const itemChunks = this.processItemToChunks(
-        jsonData, 
-        source, 
-        chunkSize, 
+        jsonData,
+        source,
+        chunkSize,
         overlap
       );
       chunks.push(...itemChunks);
@@ -140,12 +140,13 @@ export class TextProcessor {
     }
 
     const textChunks = this.chunkText(combinedText, chunkSize, overlap);
-    
+
     return textChunks.map((chunk, index) => ({
       id: `${source}_chunk_${index}`,
       content: chunk,
       metadata: {
         source,
+        docType: this.inferDocType(source),
         chunkIndex: index,
         originalLength: combinedText.length,
         extractedTexts: texts.length,
@@ -158,10 +159,19 @@ export class TextProcessor {
    * Create a summary of the chunk for better context
    */
   static createChunkSummary(chunk: TextChunk): string {
-    const preview = chunk.content.length > 100 
+    const preview = chunk.content.length > 100
       ? chunk.content.substring(0, 100) + '...'
       : chunk.content;
-    
+
     return `Source: ${chunk.metadata.source} | Content: ${preview}`;
+  }
+
+  private static inferDocType(source: string): string {
+    const s = (source || '').toLowerCase();
+    if (s.includes('sitemap.json')) return 'sitemap';
+    if (s.includes('services.json')) return 'services';
+    if (s.includes('works-one.json')) return 'work';
+    if (s.includes('website.json')) return 'website';
+    return 'general';
   }
 }
