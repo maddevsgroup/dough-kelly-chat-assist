@@ -358,21 +358,25 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
 
         let vv: any = (typeof window !== 'undefined' && (window as any).visualViewport) ? (window as any).visualViewport : null;
         if (vv) {
-            vv.addEventListener('resize', applyViewport);
-            vv.addEventListener('scroll', applyViewport);
-            vv.addEventListener('resize', () => {
+            const onVvResize = () => {
+                applyViewport();
                 // Keep the last message visible when viewport height changes (keyboard show/hide)
-                messagesEndRef.current?.scrollIntoView({ behavior: 'instant', block: 'end' } as any);
-            });
+                setTimeout(() => {
+                    messagesEndRef.current?.scrollIntoView({ behavior: 'instant', block: 'end' } as any);
+                }, 0);
+            };
+            vv.addEventListener('resize', onVvResize);
+            vv.addEventListener('scroll', applyViewport);
+            // store handler on element for cleanup
+            (vv as any).__onVvResize = onVvResize;
         } else {
             window.addEventListener('resize', applyViewport);
         }
 
         return () => {
             if (vv) {
-                vv.removeEventListener('resize', applyViewport);
+                vv.removeEventListener('resize', (vv as any).__onVvResize || applyViewport);
                 vv.removeEventListener('scroll', applyViewport);
-                // We did not store the bound function for the second resize handler; safe no-op
             } else {
                 window.removeEventListener('resize', applyViewport);
             }
@@ -526,8 +530,8 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
                 {/* Floating Input Area */}
                 <div className="px-1 pt-4 bg-[#1A1A1A] border-b border-l border-r border-transparent rounded-none md:rounded-b-2xl border-t border-transparent"
                     style={{
-                        // Ensure the entire input container rides above the keyboard and home indicator
-                        paddingBottom: 'calc(env(safe-area-inset-bottom) + var(--keyboard-inset, 0px) + 12px)'
+                        // Container tracks visual viewport; only account for safe-area
+                        paddingBottom: 'calc(env(safe-area-inset-bottom) + 12px)'
                     }}>
                     {/* Image Preview */}
                     {selectedImage && (
