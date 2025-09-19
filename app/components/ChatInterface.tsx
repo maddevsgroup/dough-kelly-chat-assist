@@ -47,7 +47,10 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
         sessionId: Date.now().toString()
     });
     const messagesEndRef = useRef<HTMLDivElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const messagesContainerRef = useRef<HTMLDivElement>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
     // Voice mode removed
 
     // Voice mode removed
@@ -322,6 +325,102 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
         }
     };
 
+    // Visual viewport handling to keep chat above keyboard and avoid overlap on mobile
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const container = containerRef.current;
+        if (!container) return;
+
+        // Initialize CSS custom properties for dynamic viewport sizing
+        container.style.setProperty('--vvh', '100dvh');
+        container.style.setProperty('--vdvw', '100dvw');
+        container.style.setProperty('--keyboard-inset', '0px');
+
+        const applyViewport = () => {
+            const vv = (typeof window !== 'undefined' && (window as any).visualViewport) ? (window as any).visualViewport : null;
+            if (vv) {
+                const height = Math.round(vv.height);
+                const width = Math.round(vv.width);
+                const offsetTop = Math.round(vv.offsetTop || 0);
+                const keyboardInset = Math.max((window.innerHeight || height) - (height + offsetTop), 0);
+                container.style.setProperty('--vvh', height + 'px');
+                container.style.setProperty('--vdvw', width + 'px');
+                container.style.setProperty('--keyboard-inset', keyboardInset + 'px');
+            } else {
+                container.style.setProperty('--vvh', '100dvh');
+                container.style.setProperty('--vdvw', '100dvw');
+                container.style.setProperty('--keyboard-inset', '0px');
+            }
+        };
+
+        applyViewport();
+
+        let vv: any = (typeof window !== 'undefined' && (window as any).visualViewport) ? (window as any).visualViewport : null;
+        if (vv) {
+            const onVvResize = () => {
+                applyViewport();
+                // Keep the last message visible when viewport height changes (keyboard show/hide)
+                setTimeout(() => {
+                    messagesEndRef.current?.scrollIntoView({ behavior: 'instant', block: 'end' } as any);
+                }, 0);
+            };
+            vv.addEventListener('resize', onVvResize);
+            vv.addEventListener('scroll', applyViewport);
+            // store handler on element for cleanup
+            (vv as any).__onVvResize = onVvResize;
+        } else {
+            window.addEventListener('resize', applyViewport);
+        }
+
+        return () => {
+            if (vv) {
+                vv.removeEventListener('resize', (vv as any).__onVvResize || applyViewport);
+                vv.removeEventListener('scroll', applyViewport);
+            } else {
+                window.removeEventListener('resize', applyViewport);
+            }
+        };
+    }, [isOpen]);
+
+    // Prevent iOS zoom on focus on MOBILE ONLY by ensuring font-size >= 16px and adjusting meta
+    useEffect(() => {
+        if (!isOpen) return;
+        if (typeof window === 'undefined') return;
+        if (window.innerWidth >= 768) return; // desktop/tablet unchanged
+        const existing = document.querySelector('meta[name="viewport"]') as HTMLMetaElement | null;
+        if (existing) {
+            // Keep existing but ensure maximum-scale isn't forcing zoom
+            if (!/maximum-scale/.test(existing.content)) {
+                existing.content += ', maximum-scale=1';
+            }
+            if (!/user-scalable/.test(existing.content)) {
+                existing.content += ', user-scalable=no';
+            }
+        }
+    }, [isOpen]);
+
+    // MutationObserver scroll-keeper: keep last message in view on DOM changes (e.g., input growth, images load)
+    useEffect(() => {
+        if (!isOpen) return;
+        const container = messagesContainerRef.current;
+        const end = messagesEndRef.current;
+        if (!container || !end) return;
+
+        const observer = new MutationObserver(() => {
+            end.scrollIntoView({ behavior: 'instant', block: 'end' } as any);
+        });
+
+        observer.observe(container, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            characterData: true,
+        });
+
+        return () => observer.disconnect();
+    }, [isOpen]);
+
     if (!isOpen) return null;
 
     return (
@@ -329,13 +428,14 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
             <div className="md:hidden fixed inset-0 bg-black bg-opacity-50 z-30" onClick={onClose} />
 
             {/* Chat Interface */}
-            <div data-chat-container className={`
+            <div ref={containerRef} data-chat-container className={`
         fixed z-40 border border-transparent shadow-2xl rounded-none md:rounded-2xl
         md:bottom-6 md:right-6 md:w-[420px] md:h-[650px]
         inset-0 md:inset-auto
         flex flex-col
         animate-in slide-in-from-bottom-4 md:slide-in-from-bottom-2
         duration-300
+        h-[var(--vvh)] w-[var(--vdvw)]
       `}>
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b border-transparent bg-[#1A1A1A] rounded-none md:rounded-t-2xl">
@@ -347,7 +447,7 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
                         </Avatar>
                         <div>
                             <span style={{ fontFamily: '"Meow Script", cursive' }} className="block text-white text-3xl leading-none">kelly</span>
-                            <p className="text-xs text-gray-400">Assistant</p>
+                            <p className="text-xs text-gray-400">assistant</p>
                         </div>
                     </div>
                     <Button
@@ -361,7 +461,8 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
                 </div>
 
                 {/* Chat Messages */}
-                <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-6 bg-[#230000] relative pb-0 md:pb-0 custom-scrollbar">
+                <div ref={messagesContainerRef} className="flex-1 min-h-0 overflow-y-auto p-6 space-y-6 bg-[#230000] relative pb-0 md:pb-0 custom-scrollbar"
+                    style={{ WebkitOverflowScrolling: 'touch' }}>
                     {/* Left-edge scroll progress inside chat container; keep above messages */}
                     <ScrollProgressBar position="container" bottomOffset={0} />
                     {messages.map((message) => {
@@ -427,7 +528,11 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
                 </div>
 
                 {/* Floating Input Area */}
-                <div className="px-1 pb-4 pt-4 bg-[#1A1A1A] border-b border-l border-r border-transparent rounded-none md:rounded-b-2xl border-t border-transparent">
+                <div className="px-1 pt-4 bg-[#1A1A1A] border-b border-l border-r border-transparent rounded-none md:rounded-b-2xl border-t border-transparent"
+                    style={{
+                        // Container tracks visual viewport; only account for safe-area
+                        paddingBottom: 'calc(env(safe-area-inset-bottom) + 12px)'
+                    }}>
                     {/* Image Preview */}
                     {selectedImage && (
                         <div className="mb-3 relative inline-block">
@@ -479,11 +584,19 @@ export default function ChatInterface({ isOpen, onClose }: ChatInterfaceProps) {
                     <div className="flex items-center space-x-3 rounded-full pl-4 pr-2 h-10">
                         <div className="flex-1 relative h-full">
                             <Input
+                                ref={inputRef}
                                 value={inputValue}
                                 onChange={(e) => setInputValue(e.target.value)}
                                 onKeyPress={handleKeyPress}
+                                onFocus={() => {
+                                    setTimeout(() => {
+                                        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                                    }, 300);
+                                }}
                                 placeholder="ask away"
-                                className="bg-[#3A3A3A] border-[0] rounded-full text-white placeholder-gray-400 focus:ring-0 focus:outline-none focus:shadow-none focus:border-transparent ring-0 outline-none pr-24 text-sm h-full"
+                                inputMode="text"
+                                enterKeyHint="send"
+                                className="bg-[#3A3A3A] border-[0] rounded-full text-white placeholder-gray-400 focus:ring-0 focus:outline-none focus:shadow-none focus:border-transparent ring-0 outline-none pr-24 text-[16px] md:text-sm h-full"
                             />
                             <button
                                 type="button"
